@@ -2,7 +2,7 @@
 
 set -xe
 
-git rebase --show-current-patch
+git rebase --show-current-patch > /dev/null
 
 if [[ ! -f "bun.lock" ]]; then
     echo "no bun.lock in ."

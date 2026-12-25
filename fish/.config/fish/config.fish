@@ -10,14 +10,14 @@ alias ll "lsd -la"
 alias gs "git status"
 alias gap "git add -p"
 alias unstage "git restore --staged"
-alias rj "cd /home/jan/rejot"
+alias rj "cd ~/rejot"
 alias dc "docker compose"
 alias gittree "tree --gitignore"
 alias gca "git commit --amend"
 alias scrpts "cat package.json | jq '.scripts'"
-alias semcheck="/home/jan/rejot/semcheck/semcheck"
-alias bunlock="/home/jan/dotfiles/bun-lock-resolve-conflicts.sh"
-alias brwsr="/home/jan/pro/adw-browser/target/release/adw-browser"
+alias semcheck="~/rejot/semcheck/semcheck"
+alias bunlock="~/dotfiles/bun-lock-resolve-conflicts.sh"
+alias brwsr="~/pro/adw-browser/target/release/adw-browser"
 
 function gpnb
    git push --set-upstream origin $(git branch --show-current)
@@ -33,12 +33,12 @@ function csview
 end
 
 # Add to path
-set PATH /usr/local/go/bin $PATH
-set PATH /home/jan/go/bin $PATH
-set PATH /home/jan/.cargo/bin $PATH
-set PATH /home/jan/.local/bin $PATH
+fish_add_path -gPm /usr/local/go/bin
+fish_add_path -gPm ~/go/bin
+fish_add_path -gPm ~/.cargo/bin
+fish_add_path -gPm ~/.local/bin
 
-source /home/jan/apps/gcloud/google-cloud-sdk/path.fish.inc
+source ~/apps/gcloud/google-cloud-sdk/path.fish.inc
 
 # Disable virtual env custom prompt
 export VIRTUAL_ENV_DISABLE_PROMPT=true
@@ -55,8 +55,6 @@ starship init fish | source
 
 
 # pnpm
-set -gx PNPM_HOME '/home/jan/.local/share/pnpm'
-if test "$PATH[1]" != "$PNPM_HOME/bin"
-  set -gx PATH "$PNPM_HOME/bin" $PATH
-end
+set -gx PNPM_HOME ~/.local/share/pnpm
+fish_add_path -gPm $PNPM_HOME/bin
 # pnpm end

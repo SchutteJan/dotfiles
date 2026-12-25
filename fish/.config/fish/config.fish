@@ -45,8 +45,6 @@ export VIRTUAL_ENV_DISABLE_PROMPT=true
 
 export EDITOR=vim
 
-export TERM=xterm-256color
-
 export JAVA_HOME=/usr/lib/jvm/default/
 
 # API keys from gnome-keyring

@@ -89,7 +89,9 @@ done
 log "Installing cargo crates"
 mapfile -t pkgs < <(packages cargo)
 for pkg in "${pkgs[@]}"; do
-    try cargo install --locked "$pkg"
+    # An entry may carry options, e.g. "esp-config --features=tui".
+    read -ra args <<<"$pkg"
+    try cargo install --locked "${args[@]}"
 done
 
 # --- go ----------------------------------------------------------------------

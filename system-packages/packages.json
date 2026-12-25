@@ -75,16 +75,15 @@
     "zed",
     "numbat",
     "postgresql",
-    "gnome-shell-extensions"
+    "gnome-shell-extensions",
+    "tailscale"
   ],
   "yay": [
     "git-secrets",
-    "gnu-netcat",
     "logseq-desktop-bin",
     "slack-desktop-wayland",
     "sonora-bin",
-    "addwater-bin",
-    "gnome-shell-extension-x11gestures"
+    "addwater-bin"
   ],
   "flatpak": [
     "dev.mufeed.Wordbook",
@@ -96,7 +95,7 @@
   ],
   "cargo": [
     "csvlens",
-    "esp-config",
+    "esp-config --features=tui",
     "esp-generate",
     "espflash",
     "espup",
@@ -104,7 +103,7 @@
     "tij"
   ],
   "go": [
-    "github.com/evilmartians/lefthook",
+    "github.com/evilmartians/lefthook/v2",
     "github.com/rejot-dev/semcheck",
     "golang.org/x/tools/gopls",
     "golang.org/x/vuln/cmd/govulncheck",

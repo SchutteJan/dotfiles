@@ -3,7 +3,7 @@ set fish_greeting
 
 # cat  = bat
 export BAT_PAGER="cat"
-
+export BAT_STYLE="changes,grid,header-filename,snip"
 # ls = lsd (https://github.com/Peltoche/lsd)
 alias ls "lsd"
 alias ll "lsd -la"
@@ -47,4 +47,16 @@ export EDITOR=vim
 
 export TERM=xterm-256color
 
+export JAVA_HOME=/usr/lib/jvm/default/
+
+# Prompt (cargo install starship --locked)
+starship init fish | source
+
+
+# pnpm
+set -gx PNPM_HOME "/home/jan/.local/share/pnpm"
+if not string match -q -- $PNPM_HOME $PATH
+  set -gx PATH "$PNPM_HOME" $PATH
+end
+# pnpm end
 

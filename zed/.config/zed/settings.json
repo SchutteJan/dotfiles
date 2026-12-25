@@ -1,0 +1,89 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette
+{
+  "show_edit_predictions": true,
+  "edit_predictions": {
+    "allow_data_collection": "no"
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "cli_default_open_behavior": "new_window",
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left",
+    "tree_view": false
+  },
+  "gutter": {
+    "folds": true,
+    "runnables": false,
+    "breakpoints": false
+  },
+  "ui_font_family": "Berkeley Mono",
+  "languages": {
+    "MDX": {
+      "show_edit_predictions": false
+    },
+    "Markdown": {
+      "show_edit_predictions": false
+    },
+    "Plain Text": {
+      "show_edit_predictions": false
+    }
+  },
+  "ui_font_features": {
+    "calt": 0
+  },
+  "buffer_font_weight": 400,
+  "buffer_font_family": "Berkeley Mono",
+  // "buffer_font_family": "JetBrains Mono",
+  "terminal": {
+    "font_family": "Noto Sans Mono"
+  },
+  "experimental.theme_overrides": {
+    "terminal.foreground": "#fff",
+    "terminal.background": "#1e1e1e"
+  },
+  "agent": {
+    "dock": "right",
+    "inline_assistant_model": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5"
+    },
+    "default_profile": "ask",
+    "default_model": {
+      "effort": "medium",
+      "enable_thinking": true,
+      "provider": "openai",
+      "model": "gpt-5.6-luna"
+    }
+  },
+  "telemetry": {
+    "metrics": false
+  },
+  "autosave": "on_focus_change",
+  "base_keymap": "VSCode",
+  "ui_font_size": 16,
+  "buffer_font_size": 16,
+  "theme": {
+    "mode": "system",
+    "light": "GitHub Light",
+    "dark": "One Dark"
+  }
+}

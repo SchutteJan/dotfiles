@@ -1,0 +1,40 @@
+{
+  description = "Jan's NixOS and home-manager configuration";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    # Keep on the same release as nixpkgs.
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # The `release` branch is the one with prebuilt kernels in the binary cache.
+    # Do not make its nixpkgs follow ours: that would cause cache misses.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
+    # The latest release. Its nixpkgs is not overridden either, for the same reason.
+    sonora.url = "github:sonorahq/sonora/stable";
+  };
+
+  outputs =
+    { nixpkgs, home-manager, ... }@inputs:
+    {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/nixos/configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
+              users.jan = import ./home;
+            };
+          }
+        ];
+      };
+    };
+}

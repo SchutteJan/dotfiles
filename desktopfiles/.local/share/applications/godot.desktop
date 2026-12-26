@@ -1,9 +1,0 @@
-[Desktop Entry]
-Name=Godot Engine
-GenericName=Godot game engine
-Comment=Multi-platform 2D and 3D game engine with a feature-rich editor
-Terminal=false
-Type=Application
-MimeType=application/x-godot-project;
-Categories=Development;IDE;
-Exec=/home/jan/apps/godot_bin/Godot_v3.2.2-stable_x11.64

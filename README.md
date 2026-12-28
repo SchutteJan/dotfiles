@@ -38,3 +38,5 @@ nix fmt                    # format all .nix files
 ```
 
 Without nh: `sudo nixos-rebuild switch --flake ~/dotfiles#nixos-vm`.
+
+Custom fonts go in `~/.local/share/fonts`

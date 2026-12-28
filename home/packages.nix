@@ -1,5 +1,5 @@
-# NixOS counterpart of system-packages/packages.json. Applications with their own
-# module (fish, ghostty, vim, ...) are installed by that module instead.
+# User packages. Applications with their own module (fish, ghostty, vim, ...)
+# are installed by that module instead.
 { pkgs, ... }:
 
 {

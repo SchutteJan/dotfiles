@@ -39,7 +39,7 @@ in
   # the last two weeks.
   programs.nh = {
     enable = true;
-    flake = "/home/jan/dotfiles/nix";
+    flake = "/home/jan/dotfiles";
     clean = {
       enable = true;
       extraArgs = "--keep 10 --keep-since 14d";

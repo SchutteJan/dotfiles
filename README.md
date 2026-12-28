@@ -12,11 +12,10 @@ using a nix-shell. See https://nixos.wiki/wiki/Development_environment_with_nix-
 
 
 ```
-nix/
-  flake.nix          inputs, and the machine definition
-  hosts/             system config for specific machines
-  home/              home-manager: shell, editors, git, user packages
-  pkgs/              custom packages, not in nixpkgs
+flake.nix          inputs, and the machine definition
+hosts/             system config for specific machines
+home/              home-manager: shell, editors, git, user packages
+pkgs/              custom packages, not in nixpkgs
 ```
 
 ## Making changes
@@ -35,7 +34,7 @@ Other commands:
 nh os switch --update      # update flake.lock (all inputs) and apply
 nh os test                 # apply until reboot, without making it the default
 nh search <name>           # find a package
-nix fmt                    # format all .nix files (run inside nix/)
+nix fmt                    # format all .nix files
 ```
 
-Without nh: `sudo nixos-rebuild switch --flake ~/dotfiles/nix#nixos-vm`.
+Without nh: `sudo nixos-rebuild switch --flake ~/dotfiles#nixos-vm`.

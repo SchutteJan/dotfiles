@@ -1,4 +1,8 @@
-{ lib, rustPlatform, fetchCrate }:
+{
+  lib,
+  rustPlatform,
+  fetchCrate,
+}:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "esp-config";
@@ -16,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Configure projects using esp-hal and related packages";
     homepage = "https://github.com/esp-rs/esp-hal";
-    license = with lib.licenses; [ mit asl20 ];
+    license = with lib.licenses; [
+      mit
+      asl20
+    ];
     mainProgram = "esp-config";
   };
 })

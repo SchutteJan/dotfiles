@@ -21,10 +21,13 @@
   outputs =
     { nixpkgs, home-manager, ... }@inputs:
     {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      # Format all files with `nix fmt`.
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+
+      nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/nixos/configuration.nix
+          ./hosts/nixos-vm/configuration.nix
           home-manager.nixosModules.home-manager
           {
             home-manager = {

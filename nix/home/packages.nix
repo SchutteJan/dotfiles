@@ -1,6 +1,6 @@
 # NixOS counterpart of system-packages/packages.json. Applications with their own
 # module (fish, ghostty, vim, ...) are installed by that module instead.
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -58,11 +58,8 @@
     zip
 
     # Source Control
-    delta
     gh
-    git
     git-absorb
-    git-lfs
     git-secrets
     jujutsu
     lefthook
@@ -84,18 +81,6 @@
     ruff
     uv
     zig
-
-    # C toolchain
-    (lib.hiPrio gcc)
-    clang
-    autoconf
-    automake
-    binutils
-    bison
-    flex
-    gnumake
-    patch
-    pkg-config
 
     # Go
     go

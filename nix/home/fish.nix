@@ -62,6 +62,13 @@
   # Ctrl+R (history), Ctrl+T (files) and Alt+C (change directory)
   programs.fzf.enable = true;
 
+  # Per-project dev environments: put `use flake` in a project's .envrc to load
+  # its devShell (compilers, libraries) on cd.
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   programs.bat = {
     enable = true;
     config = {

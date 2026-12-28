@@ -29,6 +29,21 @@ in
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
     ];
+
+    # Hard-link identical files in the store.
+    auto-optimise-store = true;
+  };
+
+  # Rebuild with `nh os switch` (shows a diff of changed packages first).
+  # Old generations are cleaned up weekly, keeping the last 10 and those from
+  # the last two weeks.
+  programs.nh = {
+    enable = true;
+    flake = "/home/jan/dotfiles/nix";
+    clean = {
+      enable = true;
+      extraArgs = "--keep 10 --keep-since 14d";
+    };
   };
 
   # --- Kernel ----------------------------------------------------------------

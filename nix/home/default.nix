@@ -3,6 +3,7 @@
     ./packages.nix
     ./fish.nix
     ./ghostty.nix
+    ./git.nix
     ./scripts.nix
     ./sonora.nix
     ./starship.nix

@@ -12,8 +12,8 @@ using a nix-shell. See https://nixos.wiki/wiki/Development_environment_with_nix-
 
 
 ```
-flake.nix          inputs, and the machine definition
-hosts/             system config for specific machines
+flake.nix          inputs, and the machine definitions
+hosts/             system config for specific machines, and shared config in common/
 home/              home-manager: shell, editors, git, user packages
 pkgs/              custom packages, not in nixpkgs
 ```
@@ -37,6 +37,6 @@ nh search <name>           # find a package
 nix fmt                    # format all .nix files
 ```
 
-Without nh: `sudo nixos-rebuild switch --flake ~/dotfiles#nixos-vm`.
+Without nh: `sudo nixos-rebuild switch --flake ~/dotfiles#<host>` (`nixos` or `nixos-vm`).
 
 Custom fonts go in `~/.local/share/fonts`

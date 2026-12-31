@@ -1,5 +1,6 @@
-# System-level configuration: kernel, services, and programs that need more than
-# a package. Everything that only concerns the user is in ../../home.
+# System-level configuration shared by all hosts: kernel, services, and programs
+# that need more than a package. Everything that only concerns the user is in
+# ../../home.
 { pkgs, inputs, ... }:
 
 let

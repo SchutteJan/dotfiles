@@ -20,24 +20,32 @@
 
   outputs =
     { nixpkgs, home-manager, ... }@inputs:
+    let
+      mkHost =
+        hostConfig:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            hostConfig
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = { inherit inputs; };
+                users.jan = import ./home;
+              };
+            }
+          ];
+        };
+    in
     {
       # Format all files with `nix fmt`.
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
-      nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./hosts/nixos-vm/configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = { inherit inputs; };
-              users.jan = import ./home;
-            };
-          }
-        ];
+      nixosConfigurations = {
+        nixos = mkHost ./hosts/nixos/configuration.nix;
+        nixos-vm = mkHost ./hosts/nixos-vm/configuration.nix;
       };
     };
 }

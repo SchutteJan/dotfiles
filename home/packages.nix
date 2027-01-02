@@ -6,6 +6,8 @@
   home.packages = with pkgs; [
     # Desktop applications
     (callPackage ../pkgs/adwaita-launcher.nix { })
+    # addwater: applies firefox-gnome-theme. Firefox 162+ made the urlbar dropdown transparent;
+    # manual .urlbarView background fix lives in the profile's chrome/userChrome.css (re-add after theme updates).
     addwater
     audacity
     blender

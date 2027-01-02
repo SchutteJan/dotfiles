@@ -20,8 +20,6 @@
     functions = {
       fish_greeting = ""; # no welcome message
 
-      gpnb = "git push --set-upstream origin $(git branch --show-current)";
-
       take = "mkdir $argv && cd $argv";
 
       csview = {

@@ -8,6 +8,10 @@
       email = "4732389+SchutteJan@users.noreply.github.com";
     };
 
+    settings.init.defaultBranch = "main";
+    # `git push` on a new branch sets its upstream, no --set-upstream needed.
+    settings.push.autoSetupRemote = true;
+
     # Rules for git-secrets. They apply in repos where the hooks are installed
     # (`git secrets --install`), and to manual scans (`git secrets --scan-history`).
     settings.secrets = {
